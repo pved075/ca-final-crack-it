@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en" data-theme="obsidian-gold" data-motion="active">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#070a10">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="CA Final">
+  <script src="./theme-init.js"></script>
+  <title>CA Final Crack it !!</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./assets/icon-192.png">
+  <link rel="stylesheet" href="./fonts.css">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./data.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path>
+            <path d="m9 10 2 2 4-4"></path>
+          </svg>
+        </div>
+        <h1 class="brand-title">CA Final Crack it !!</h1>
+        <span class="sync-badge" id="sync-badge" title="Sync status">
+          <span class="sync-dot" aria-hidden="true"></span>
+          <span id="sync-label">Saved</span>
+        </span>
+        <button type="button" class="countdown-pill" id="nav-countdown-pill" title="Target: 1 May 2027 — click to open countdown &amp; remarks">
+          <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+          <span class="num" id="nav-countdown-text">--d left</span>
+        </button>
+      </div>
+
+      <nav class="main-nav" aria-label="Primary">
+        <div class="segmented-tabs main-tablist" role="tablist" aria-label="Main sections" id="main-tablist">
+          <button type="button" class="seg-tab main-tab" role="tab" id="tab-classes" data-main-tab="classes" aria-selected="true" tabindex="0">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+            </svg>
+            <span>Classes</span>
+          </button>
+          <button type="button" class="seg-tab main-tab" role="tab" id="tab-revisions" data-main-tab="revisions" aria-selected="false" tabindex="-1">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 11 12 14 22 4"></polyline>
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+            </svg>
+            <span>Revisions</span>
+          </button>
+          <button type="button" class="seg-tab main-tab" role="tab" id="tab-overall" data-main-tab="overall" aria-selected="false" tabindex="-1">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 20V10"></path>
+              <path d="M18 20V4"></path>
+              <path d="M6 20v-4"></path>
+            </svg>
+            <span>Overall</span>
+            <span class="tab-chip num" id="nav-overall-badge">0%</span>
+          </button>
+        </div>
+      </nav>
+
+      <div class="topbar-actions">
+        <button type="button" class="ui-btn ui-btn-ghost icon-text-btn" id="motion-toggle-btn" title="Pause animations">
+          <svg id="motion-toggle-icon" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+            <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+          </svg>
+          <span id="motion-toggle-label">Pause</span>
+        </button>
+        <label for="theme-select" class="sr-only">Theme</label>
+        <select id="theme-select" class="ui-select" aria-label="Theme">
+          <option value="obsidian-gold">Obsidian</option>
+          <option value="mocha-taupe">Mocha</option>
+          <option value="slate-indigo">Slate</option>
+          <option value="parchment-light">Light</option>
+        </select>
+        <button type="button" class="ui-btn ui-btn-ghost" id="open-data-dialog-btn">Backup</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <!-- TAB 1: CLASSES -->
+    <section class="main-panel is-active" role="tabpanel" id="panel-classes" aria-labelledby="tab-classes">
+      <div class="panel-inner">
+        <div class="control-bar">
+          <div class="segmented-tabs sub-tablist" role="tablist" aria-label="Class subjects" id="class-sub-tablist"></div>
+
+          <div class="control-bar-right">
+            <div class="inline-stats-pill">
+              <span class="stat-chip"><strong class="num" id="classes-kpi-done">0/586</strong> done</span>
+              <span class="stat-sep" aria-hidden="true"></span>
+              <span class="stat-chip"><strong class="num" id="classes-kpi-hours">0h</strong> watched</span>
+              <span class="stat-sep" aria-hidden="true"></span>
+              <span class="stat-chip"><strong class="num" id="classes-kpi-left">938h</strong> left</span>
+            </div>
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.3-4.3"></path>
+              </svg>
+              <input type="search" id="classes-search" class="ui-input" placeholder="Search..." aria-label="Search classes">
+            </div>
+            <select id="classes-status-filter" class="ui-select" aria-label="Filter status">
+              <option value="all">All</option>
+              <option value="pending">Pending</option>
+              <option value="watching">Watching</option>
+              <option value="completed">Done</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="subject-panels-wrap" id="classes-subject-panels"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: REVISIONS & TESTS -->
+    <section class="main-panel" role="tabpanel" id="panel-revisions" aria-labelledby="tab-revisions" hidden>
+      <div class="panel-inner">
+        <div class="control-bar">
+          <div class="segmented-tabs sub-tablist" role="tablist" aria-label="Revision subjects" id="rev-sub-tablist"></div>
+
+          <div class="control-bar-right">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.3-4.3"></path>
+              </svg>
+              <input type="search" id="rev-search" class="ui-input" placeholder="Search chapter..." aria-label="Search chapters">
+            </div>
+            <select id="rev-status-filter" class="ui-select" aria-label="Filter mastery">
+              <option value="all">All</option>
+              <option value="incomplete">&lt; 100%</option>
+              <option value="ready">100%+</option>
+              <option value="overdrive">110%</option>
+              <option value="missing-classes">Classes Left</option>
+              <option value="missing-tests">Tests Left</option>
+            </select>
+            <button type="button" class="ui-btn ui-btn-ghost rev-weightage-btn" id="export-weightage-pdf-btn" title="Download 3-page attempt-wise marks PDF (FR, AFM, Audit)">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="12" y1="18" x2="12" y2="12"></line>
+                <polyline points="9 15 12 18 15 15"></polyline>
+              </svg>
+              <span id="export-weightage-pdf-label">Weightage PDF</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="stage-strip" id="rev-stage-pills" aria-label="Stage percentages"></div>
+
+        <div class="subject-panels-wrap" id="rev-subject-panels"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: OVERALL (110%) -->
+    <section class="main-panel" role="tabpanel" id="panel-overall" aria-labelledby="tab-overall" hidden>
+      <div class="panel-inner overall-layout">
+        <section class="countdown-card spotlight-card" aria-label="Exam countdown to 1 May 2027">
+          <div class="cd-target-col">
+            <div class="cd-icon-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+            </div>
+            <div>
+              <span class="cd-eyebrow">CA Final Target</span>
+              <strong class="cd-date">1 May 2027</strong>
+            </div>
+          </div>
+
+          <div class="cd-units" aria-live="off" aria-label="Time remaining until 1 May 2027">
+            <div class="cd-unit cd-unit-days">
+              <strong class="num" id="cd-days">--</strong>
+              <span>Days</span>
+            </div>
+            <span class="cd-colon" aria-hidden="true">:</span>
+            <div class="cd-unit">
+              <strong class="num" id="cd-hours">--</strong>
+              <span>Hrs</span>
+            </div>
+            <span class="cd-colon" aria-hidden="true">:</span>
+            <div class="cd-unit">
+              <strong class="num" id="cd-mins">--</strong>
+              <span>Min</span>
+            </div>
+            <span class="cd-colon" aria-hidden="true">:</span>
+            <div class="cd-unit">
+              <strong class="num" id="cd-secs">--</strong>
+              <span>Sec</span>
+            </div>
+          </div>
+
+          <div class="cd-remark-wrap">
+            <label for="exam-remarks-input" class="sr-only">Countdown remarks</label>
+            <input type="text" id="exam-remarks-input" class="ui-input cd-remark-input" maxlength="300" placeholder="Remark / goal (included in PDF)...">
+          </div>
+
+          <button type="button" class="ui-btn ui-btn-primary export-pdf-btn" id="export-pdf-btn">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="12" y1="18" x2="12" y2="12"></line>
+              <polyline points="9 15 12 18 15 15"></polyline>
+            </svg>
+            <span id="export-pdf-label">Export PDF</span>
+          </button>
+        </section>
+
+        <div class="overall-hero spotlight-card">
+          <div class="hero-ring-col">
+            <div class="progress-ring-wrapper ring-lg">
+              <progress id="grand-ring" class="progress-ring" value="0" max="110" aria-label="Overall progress out of 110 percent" aria-valuetext="0% of 110%"></progress>
+              <div class="progress-ring-content" aria-hidden="true">
+                <span class="ring-num num" id="grand-ring-val">0.0%</span>
+                <span class="ring-cap">/ 110%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-info-col">
+            <div class="hero-top-row">
+              <h2 class="hero-title" id="grand-hero-title">Overall Readiness</h2>
+              <span class="tier-badge" id="grand-tier-badge">Starting</span>
+            </div>
+
+            <div class="milestone-track-wrap">
+              <div class="milestone-bar-outer">
+                <progress id="grand-milestone-bar" class="styled-progress milestone-progress" value="0" max="110" aria-label="Progress toward 110 percent"></progress>
+                <div class="milestone-tick" aria-hidden="true"><span>100%</span></div>
+              </div>
+              <div class="milestone-legend">
+                <span>Cls 30 · R1 20 · R2 15 · R3 15 · R4 10 · T1 10 · T2 10</span>
+                <span class="num legend-gold" id="grand-milestone-label">0.0 / 110</span>
+              </div>
+            </div>
+
+            <div class="hero-kpis">
+              <div class="hero-kpi-card">
+                <span class="hero-kpi-label">Watched</span>
+                <strong class="hero-kpi-val num" id="ov-hours-watched">0h 00m</strong>
+                <span class="hero-kpi-sub num" id="ov-hours-total">/ 937h 58m</span>
+              </div>
+              <div class="hero-kpi-card">
+                <span class="hero-kpi-label">Remaining</span>
+                <strong class="hero-kpi-val num" id="ov-hours-left">937h 58m</strong>
+                <span class="hero-kpi-sub num" id="ov-lectures-done">0 / 586 lecs</span>
+              </div>
+              <div class="hero-kpi-card">
+                <span class="hero-kpi-label">110% Ch.</span>
+                <strong class="hero-kpi-val num" id="ov-chapters-110">0 / 116</strong>
+                <span class="hero-kpi-sub num" id="ov-chapters-100">0 ready</span>
+              </div>
+              <div class="hero-kpi-card">
+                <span class="hero-kpi-label">Tests</span>
+                <strong class="hero-kpi-val num" id="ov-tests-done">0 / 232</strong>
+                <span class="hero-kpi-sub num" id="ov-fr-tests">FR: 0 / 7</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <section class="analytics-card progress-chart-card spotlight-card" aria-labelledby="daily-progress-title">
+          <div class="analytics-card-head chart-head">
+            <div class="chart-title-wrap">
+              <h3 id="daily-progress-title">Daily Progress</h3>
+              <div class="chart-legend" aria-label="Chart series">
+                <span class="chart-legend-item">
+                  <span class="legend-dot legend-dot-overall" aria-hidden="true"></span>
+                  <span>Overall <strong class="num" id="chart-leg-overall">0%</strong></span>
+                </span>
+                <span class="chart-legend-item">
+                  <span class="legend-dot legend-dot-classes" aria-hidden="true"></span>
+                  <span>Classes <strong class="num" id="chart-leg-classes">0%</strong></span>
+                </span>
+              </div>
+            </div>
+            <div class="chart-range-group" role="group" aria-label="Chart date range">
+              <button type="button" class="chip-btn" data-chart-range="7">7d</button>
+              <button type="button" class="chip-btn is-active" data-chart-range="30">30d</button>
+              <button type="button" class="chip-btn" data-chart-range="all">All</button>
+            </div>
+          </div>
+          <div class="chart-svg-wrap" id="daily-chart-wrap">
+            <svg id="daily-progress-svg" class="progress-chart-svg" viewBox="0 0 920 220" role="img" aria-label="Day by day progress percentage chart"></svg>
+            <div id="daily-chart-tooltip" class="chart-tooltip" hidden role="status"></div>
+          </div>
+        </section>
+
+        <div class="overall-rings-grid" id="overall-subject-rings"></div>
+
+        <div class="analytics-split">
+          <section class="analytics-card spotlight-card" aria-labelledby="stage-breakdown-title">
+            <div class="analytics-card-head">
+              <h3 id="stage-breakdown-title">Stages</h3>
+              <span class="muted-small">Pts / 110</span>
+            </div>
+            <div class="stage-bars-list" id="stage-bars-list"></div>
+          </section>
+
+          <section class="analytics-card spotlight-card" aria-labelledby="next-focus-title">
+            <div class="analytics-card-head">
+              <h3 id="next-focus-title">Up Next</h3>
+            </div>
+            <div class="next-focus-list" id="next-focus-list"></div>
+          </section>
+        </div>
+
+        <section class="analytics-card table-card" aria-labelledby="matrix-heading">
+          <div class="analytics-card-head">
+            <h3 id="matrix-heading">Subject Matrix</h3>
+            <span class="muted-small">20% weight each</span>
+          </div>
+          <div class="table-wrapper matrix-wrapper" tabindex="0" role="region" aria-labelledby="matrix-caption">
+            <table class="tracker-table matrix-table" id="overall-matrix-table">
+              <caption id="matrix-caption" class="sr-only">Subject stage matrix</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Subject</th>
+                  <th scope="col" class="num">Cls</th>
+                  <th scope="col" class="num">R1</th>
+                  <th scope="col" class="num">R2</th>
+                  <th scope="col" class="num">R3</th>
+                  <th scope="col" class="num">R4</th>
+                  <th scope="col" class="num">T1</th>
+                  <th scope="col" class="num">T2</th>
+                  <th scope="col" class="num">/ 110%</th>
+                </tr>
+              </thead>
+              <tbody id="overall-matrix-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="note-dialog" class="ui-dialog" closedby="any" aria-labelledby="note-dialog-title">
+    <div class="dialog-head">
+      <h1 id="note-dialog-title">Note</h1>
+      <button type="button" class="icon-close-btn" id="note-dialog-close" aria-label="Close">&times;</button>
+    </div>
+    <p class="dialog-sub" id="note-dialog-subtitle"></p>
+    <form method="dialog" id="note-dialog-form" class="dialog-body">
+      <label for="note-textarea" class="sr-only">Note</label>
+      <textarea id="note-textarea" class="ui-textarea" rows="4" maxlength="500" placeholder="Add note..." autofocus></textarea>
+      <div class="dialog-meta">
+        <span id="note-char-count">0 / 500</span>
+      </div>
+      <div class="dialog-actions">
+        <button type="submit" value="cancel" class="ui-btn ui-btn-ghost">Cancel</button>
+        <button type="submit" value="save" class="ui-btn ui-btn-primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="data-dialog" class="ui-dialog" closedby="any" aria-labelledby="data-dialog-title">
+    <div class="dialog-head">
+      <h1 id="data-dialog-title">Backup &amp; Reset</h1>
+      <button type="button" class="icon-close-btn" id="data-dialog-close" aria-label="Close">&times;</button>
+    </div>
+    <div class="dialog-body">
+      <div class="dialog-section">
+        <h2>Share &amp; Backup</h2>
+        <div class="dialog-row-btns">
+          <button type="button" class="ui-btn ui-btn-primary" id="export-pdf-dialog-btn">Export PDF</button>
+          <button type="button" class="ui-btn ui-btn-ghost" id="export-json-btn">Export JSON</button>
+          <label class="ui-btn ui-btn-ghost file-btn">
+            <span>Import JSON</span>
+            <input type="file" id="import-json-input" accept=".json,application/json" hidden>
+          </label>
+        </div>
+        <p class="dialog-feedback" id="import-feedback" role="status"></p>
+      </div>
+
+      <div class="dialog-section danger-zone">
+        <h2>Reset</h2>
+        <div class="dialog-row-btns">
+          <select id="reset-target-select" class="ui-select" aria-label="Reset scope">
+            <option value="fr">FR</option>
+            <option value="afm">AFM</option>
+            <option value="audit">Audit</option>
+            <option value="dt">DT</option>
+            <option value="idt">IDT</option>
+            <option value="all">All</option>
+          </select>
+          <button type="button" class="ui-btn ui-btn-danger" id="confirm-reset-btn">Reset</button>
+        </div>
+        <div class="confirm-inline" id="reset-confirm-row" hidden>
+          <span>Clear selected data?</span>
+          <button type="button" class="ui-btn ui-btn-danger" id="execute-reset-btn">Confirm</button>
+          <button type="button" class="ui-btn ui-btn-ghost" id="cancel-reset-btn">Cancel</button>
+        </div>
+      </div>
+
+      <form method="dialog" class="dialog-actions">
+        <button type="submit" value="close" class="ui-btn ui-btn-ghost" autofocus>Close</button>
+      </form>
+    </div>
+  </dialog>
+</body>
+</html>
