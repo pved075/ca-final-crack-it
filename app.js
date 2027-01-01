@@ -7,7 +7,7 @@
   var VALID_CLASS_STATUS = new Set(['pending', 'watching', 'completed']);
   var VALID_TEST_STATUS = new Set(['pending', 'appeared']);
   var VALID_CORE_SUBJECTS = new Set(['fr', 'afm', 'audit', 'dt', 'idt']);
-  var VALID_MAIN_TABS = new Set(['classes', 'revisions', 'overall']);
+  var VALID_MAIN_TABS = new Set(['classes', 'revisions', 'overall', 'shield']);
   var DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
   var collator = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' });
 
@@ -164,6 +164,20 @@
       tests: {},
       revisions: {},
       history: {},
+      randomizer: {
+        activeSubject: 'fr',
+        mcqMode: 'individual',
+        sourceFilter: 'all',
+        noRepeat: true,
+        mcqAttempts: {},
+        descAttempts: {},
+        usedMcqs: [],
+        usedCases: [],
+        usedDesc: [],
+        streakDates: [],
+        history: [],
+        lastDraw: null,
+      },
       updatedAt: null,
     };
   }
@@ -248,6 +262,23 @@
           clean.history[d] = entry;
         }
       });
+    }
+
+    if (raw.randomizer && typeof raw.randomizer === 'object' && !Array.isArray(raw.randomizer)) {
+      var rr = raw.randomizer;
+      var cr = clean.randomizer;
+      if (rr.activeSubject === 'fr' || rr.activeSubject === 'afm' || rr.activeSubject === 'audit') cr.activeSubject = rr.activeSubject;
+      if (rr.mcqMode === 'individual' || rr.mcqMode === 'case') cr.mcqMode = rr.mcqMode;
+      if (typeof rr.sourceFilter === 'string' && rr.sourceFilter) cr.sourceFilter = rr.sourceFilter.slice(0, 60);
+      if (typeof rr.noRepeat === 'boolean') cr.noRepeat = rr.noRepeat;
+      if (rr.mcqAttempts && typeof rr.mcqAttempts === 'object' && !Array.isArray(rr.mcqAttempts)) cr.mcqAttempts = rr.mcqAttempts;
+      if (rr.descAttempts && typeof rr.descAttempts === 'object' && !Array.isArray(rr.descAttempts)) cr.descAttempts = rr.descAttempts;
+      if (Array.isArray(rr.usedMcqs)) cr.usedMcqs = rr.usedMcqs;
+      if (Array.isArray(rr.usedCases)) cr.usedCases = rr.usedCases;
+      if (Array.isArray(rr.usedDesc)) cr.usedDesc = rr.usedDesc;
+      if (Array.isArray(rr.streakDates)) cr.streakDates = rr.streakDates;
+      if (Array.isArray(rr.history)) cr.history = rr.history.slice(-200);
+      if (rr.lastDraw && typeof rr.lastDraw === 'object') cr.lastDraw = rr.lastDraw;
     }
 
     if (typeof raw.updatedAt === 'string') clean.updatedAt = raw.updatedAt;
@@ -527,7 +558,7 @@
       btn.tabIndex = active ? 0 : -1;
     });
 
-    ['classes', 'revisions', 'overall'].forEach(function (id) {
+    ['classes', 'revisions', 'overall', 'shield'].forEach(function (id) {
       var panel = document.getElementById('panel-' + id);
       if (!panel) return;
       var active = id === safeTab;
@@ -2427,6 +2458,20 @@
         state.tests = {};
         state.revisions = {};
         state.history = {};
+        state.randomizer = {
+          activeSubject: 'fr',
+          mcqMode: 'individual',
+          sourceFilter: 'all',
+          noRepeat: true,
+          mcqAttempts: {},
+          descAttempts: {},
+          usedMcqs: [],
+          usedCases: [],
+          usedDesc: [],
+          streakDates: [],
+          history: [],
+          lastDraw: null,
+        };
       } else {
         var sub = DATA.subjects.find(function (s) { return s.id === target; });
         if (sub) {
@@ -2442,6 +2487,7 @@
       classRowRefs.forEach(function (_, id) { syncClassRowUI(id); });
       testRowRefs.forEach(function (_, id) { syncTestRowUI(id); });
       updateAllViews(false);
+      if (typeof window.CA_SHIELD_REFRESH === 'function') window.CA_SHIELD_REFRESH();
       scheduleSave();
       resetConfirmRow.hidden = true;
       importFeedback.textContent = 'Reset completed for: ' + target.toUpperCase();
@@ -2911,6 +2957,20 @@
     });
   }
 
+  var shieldReadyCbs = [];
+  window.CA_APP_BRIDGE = {
+    getRandomizer: function () { return state.randomizer; },
+    setRandomizer: function (next) {
+      state.randomizer = next;
+      scheduleSave();
+    },
+    getTodayISO: todayISO,
+    onStateReady: function (fn) {
+      if (stateLoaded) fn();
+      else shieldReadyCbs.push(fn);
+    },
+  };
+
   async function init() {
     renderClassesTab();
     renderRevisionsTab();
@@ -2922,6 +2982,8 @@
     wireCountdownSync();
     await loadInitialState();
     stateLoaded = true;
+    shieldReadyCbs.forEach(function (fn) { try { fn(); } catch (_) {} });
+    shieldReadyCbs = [];
     classRowRefs.forEach(function (_, id) { syncClassRowUI(id); });
     testRowRefs.forEach(function (_, id) { syncTestRowUI(id); });
     updateAllViews(true);

@@ -8,14 +8,16 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="CA Final">
   <script src="./theme-init.js"></script>
-  <title>CA Final Crack it !!</title>
+  <title>CA Final Crack it !! v1 — Randomizer Shield</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="./assets/icon-192.png">
   <link rel="stylesheet" href="./fonts.css">
   <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./shield.css">
   <script src="./data.js" defer></script>
   <script src="./app.js" defer></script>
+  <script src="./shield.js" defer></script>
 </head>
 <body>
   <header class="topbar">
@@ -28,6 +30,7 @@
           </svg>
         </div>
         <h1 class="brand-title">CA Final Crack it !!</h1>
+        <span class="version-pill" title="Special v1 build with Randomizer Shield">v1</span>
         <span class="sync-badge" id="sync-badge" title="Sync status">
           <span class="sync-dot" aria-hidden="true"></span>
           <span id="sync-label">Saved</span>
@@ -65,6 +68,14 @@
             </svg>
             <span>Overall</span>
             <span class="tab-chip num" id="nav-overall-badge">0%</span>
+          </button>
+          <button type="button" class="seg-tab main-tab" role="tab" id="tab-shield" data-main-tab="shield" aria-selected="false" tabindex="-1">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              <path d="m9 12 2 2 4-4"></path>
+            </svg>
+            <span>Shield</span>
+            <span class="tab-chip num" id="nav-shield-badge">0</span>
           </button>
         </div>
       </nav>
@@ -347,7 +358,24 @@
         </section>
       </div>
     </section>
+
+    <!-- TAB 4: RANDOMIZER SHIELD (v1) -->
+    <section class="main-panel" role="tabpanel" id="panel-shield" aria-labelledby="tab-shield" hidden>
+      <div class="panel-inner shield-layout" id="shield-root"></div>
+    </section>
   </main>
+
+  <dialog id="shield-review-dialog" class="ui-dialog shield-review-dialog" closedby="any" aria-labelledby="shield-review-title">
+    <div class="dialog-head">
+      <h2 id="shield-review-title">Review Queue</h2>
+      <button type="button" class="icon-close-btn" id="shield-review-close" aria-label="Close">&times;</button>
+    </div>
+    <p class="dialog-sub" id="shield-review-sub">Wrong MCQs, flagged items &amp; weak/revise descriptive questions</p>
+    <div class="dialog-body shield-review-body" id="shield-review-list"></div>
+    <form method="dialog" class="dialog-actions">
+      <button type="submit" value="close" class="ui-btn ui-btn-ghost" autofocus>Close</button>
+    </form>
+  </dialog>
 
   <dialog id="note-dialog" class="ui-dialog" closedby="any" aria-labelledby="note-dialog-title">
     <div class="dialog-head">

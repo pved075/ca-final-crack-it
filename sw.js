@@ -1,18 +1,21 @@
 'use strict';
 
-var CACHE_NAME = 'ca-final-crack-it-v2';
+var CACHE_NAME = 'ca-final-crack-it-v3';
 var ASSETS = [
   './',
   './index.html',
   './styles.css',
+  './shield.css',
   './fonts.css',
   './theme-init.js',
   './data.js',
   './app.js',
+  './shield.js',
   './favicon.svg',
   './manifest.webmanifest',
   './report.css',
   './weightage-report.css',
+  './shield-report.css',
   './fonts/inter-var.woff2',
   './fonts/plus-jakarta-sans-var.woff2',
   './fonts/jetbrains-mono-var.woff2',
