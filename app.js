@@ -1530,7 +1530,7 @@
         });
         if (score >= 99.95) topics100 += 1;
         if (score >= 109.95) topics110 += 1;
-        if (!nextClassTopic && !isClsDone) nextClassTopic = topic;
+        if (!nextClassTopic && !isClsDone && topic.rows.length > 0) nextClassTopic = topic;
         if (!nextRevTopic && (!rv.r1 || !rv.r2 || !rv.r3 || !rv.r4 || !rv.t1 || !rv.t2)) {
           nextRevTopic = { topic: topic, rv: rv };
         }

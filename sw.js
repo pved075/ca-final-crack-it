@@ -1,6 +1,6 @@
 'use strict';
 
-var CACHE_NAME = 'ca-final-crack-it-v1';
+var CACHE_NAME = 'ca-final-crack-it-v2';
 var ASSETS = [
   './',
   './index.html',
